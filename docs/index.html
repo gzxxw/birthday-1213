@@ -493,9 +493,6 @@ img{display:block;max-width:100%}
 </div>
 </section>
 
-<!-- ========== 音乐卷（并入第一页尾部） ========== -->
-<section class="stage">
-
 <!-- ========== 播放器 ========== -->
 <div class="player idle" id="player" aria-live="polite">
   <button class="pbtn" id="playBtn" aria-label="播放/暂停">
@@ -525,6 +522,25 @@ img{display:block;max-width:100%}
   </div>
 </div>
 <audio id="audio" preload="none"></audio>
+<script>
+/* ============ 图片提速：全局走 jsDelivr CDN（比 GitHub Pages 快约 1.6x），失败自动回落本地 ============ */
+(function(){
+  var CDN = 'https://cdn.jsdelivr.net/gh/gzxxw/birthday-1213@main/docs/';
+  var BASE = location.protocol + '//' + location.host + location.pathname.replace(/[^\/]*$/, '');
+  if(!/^https?:/.test(location.protocol)) return;
+  document.querySelectorAll('img[src^="assets/"]').forEach(function(im){
+    var rel = im.getAttribute('src');
+    im.setAttribute('data-local', BASE + rel);
+    im.addEventListener('error', function onerr(){
+      im.removeEventListener('error', onerr);
+      if(im.src.indexOf('jsdelivr') > -1) im.src = im.getAttribute('data-local');
+    });
+    if(!im.closest('.hist')) im.loading = 'eager';
+    im.src = CDN + rel;
+  });
+})();
+</script>
+
 
 <script>
 /* ============ 歌单（真实歌曲，来自歌曲宝/酷我音源；01-04 为高潮剪辑约 35s，05 短剪，06 完整版） ============ */
@@ -705,7 +721,6 @@ audio.addEventListener('timeupdate', () => {
   const p = audio.duration ? audio.currentTime/audio.duration : 0;
   playBtn.style.setProperty('--p', (p*360).toFixed(1)+'deg');
 });
-audio.addEventListener('ended', () => { loadTrack(ti+1, true); });
 audio.addEventListener('play',  syncUI);
 audio.addEventListener('pause', syncUI);
 /* 点视频区时暂停背景音乐，避免两个声音打架 */
