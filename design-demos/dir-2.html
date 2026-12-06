@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B · 赛报古籍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFE3CB; --paper2:#E4D3B2; --ink:#1C1712; --red:#A8271F; --gold:#8A6A34;
+    --fs:clamp(10px,1.85vmin,15.5px);
+    --lh:1.95;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:#12100E; font-family:'Noto Serif SC',serif; color:var(--ink);
+    -webkit-font-smoothing:antialiased; overflow:hidden;
+  }
+  .sheet{
+    height:100%; max-width:1180px; margin:0 auto;
+    background:radial-gradient(120% 80% at 50% 0%, #F8EFDC 0%, var(--paper) 45%, var(--paper2) 100%);
+    position:relative; overflow:hidden;
+    padding:clamp(12px,2.2vw,26px);
+    box-shadow:0 0 90px rgba(0,0,0,.75);
+  }
+  .sheet::before{
+    content:''; position:absolute; inset:0; pointer-events:none; opacity:.55; z-index:1;
+    background-image:
+      repeating-linear-gradient(92deg, rgba(120,90,40,.05) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(2deg, rgba(120,90,40,.04) 0 1px, transparent 1px 6px),
+      radial-gradient(circle at 20% 16%, rgba(150,110,50,.15), transparent 42%),
+      radial-gradient(circle at 84% 76%, rgba(130,95,45,.14), transparent 46%);
+    mix-blend-mode:multiply;
+  }
+  .frame{
+    position:relative; z-index:2; height:100%;
+    border:2px solid var(--ink); padding:clamp(9px,1.5vw,18px);
+    display:flex; flex-direction:column; min-height:0;
+  }
+  .frame::after{content:'';position:absolute;inset:5px;border:1px solid rgba(28,23,18,.42);pointer-events:none}
+
+  .head{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex:none;
+    border-bottom:2px solid var(--ink); padding-bottom:6px;
+  }
+  .head .t{font-size:clamp(9px,1.05vmin,11.5px); letter-spacing:.26em; color:var(--gold); font-weight:600}
+  .head .c{font-family:'Ma Shan Zheng',serif; font-size:clamp(18px,3.4vmin,32px); letter-spacing:.14em; line-height:1}
+  .head .d{font-size:clamp(9px,1.05vmin,11.5px); letter-spacing:.18em; color:var(--red); font-weight:600; text-align:right; line-height:1.5}
+
+  /* 竖排：绝对定位给确定高度，文字自动向左折列 */
+  .body{ flex:1; min-height:0; position:relative; overflow:hidden; }
+  .stage{ position:absolute; inset:0; padding-top:clamp(10px,2vmin,26px); }
+  .col.big{
+    position:absolute; top:0; right:0;
+    writing-mode:vertical-rl; direction:ltr;
+    font-size:clamp(30px,7vmin,80px); font-weight:900;
+    line-height:1.02; letter-spacing:.04em;
+    white-space:nowrap;
+  }
+  .col.big .g{color:var(--red)}
+  .vtext{
+    position:absolute; top:0; bottom:0;
+    left:auto; right:clamp(92px,17vmin,206px); width:min(78%,640px);
+    writing-mode:vertical-rl;
+    font-size:clamp(13px,2.15vmin,20px);
+    line-height:2.0; letter-spacing:.2em;
+    color:rgba(28,23,18,.86);
+    text-align:justify;
+  }
+  .vtext b{color:var(--red); font-family:'Ma Shan Zheng',serif; font-weight:400; letter-spacing:.1em}
+  .vtext .nm{font-size:clamp(15px,2.6vmin,26px); font-weight:600; letter-spacing:.12em; color:var(--ink)}
+  .enline{
+    position:absolute; left:clamp(16px,3.4vmin,44px); top:clamp(10px,2vmin,26px); bottom:clamp(10px,2vmin,26px);
+    writing-mode:vertical-rl; direction:ltr;
+    font-family:'Noto Serif SC',serif;
+    font-size:clamp(9px,1.25vmin,13px); letter-spacing:.5em; line-height:1;
+    color:rgba(138,106,52,.5); text-transform:uppercase;
+    border-left:1px solid rgba(138,106,52,.22); padding-left:.6em;
+    white-space:nowrap;
+  }
+  .seal{
+    position:absolute; left:0; top:clamp(10px,2vmin,26px);
+    writing-mode:vertical-rl; direction:ltr;
+    border:2.5px solid var(--red); color:var(--red);
+    font-family:'Ma Shan Zheng',serif;
+    font-size:clamp(10px,1.7vmin,16px); letter-spacing:.06em;
+    padding:.38em .24em; line-height:1.1;
+    box-shadow:inset 0 0 0 1px rgba(168,39,31,.42);
+    transform:rotate(-2deg); opacity:.9;
+  }
+
+  .crest{
+    position:absolute; left:clamp(52px,11vmin,132px); bottom:clamp(70px,13vmin,150px); width:clamp(70px,13vmin,132px);
+    filter:sepia(.6) saturate(.7) contrast(.9) opacity(.34);
+    mix-blend-mode:multiply; pointer-events:none;
+  }
+
+  .foot{
+    border-top:2px solid var(--ink); margin-top:8px; padding-top:6px; flex:none;
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    font-size:clamp(8.5px,1.02vmin,11.5px); letter-spacing:.14em; color:rgba(28,23,18,.78);
+  }
+  .foot b{color:var(--red); font-weight:600}
+  .sign{font-family:'Ma Shan Zheng',serif; color:var(--gold); font-size:clamp(11px,1.4vmin,15px); letter-spacing:.06em}
+
+  @media(max-width:520px){
+    .head .t{display:none}
+    .body{gap:9px}
+    .foot{font-size:8.5px; letter-spacing:.06em}
+    .crest{width:38px;opacity:.3}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="frame">
+
+    <div class="head">
+      <div class="t">LIVERPOOL F.C. · EST. 1892</div>
+      <div class="c">安菲尔德纪事</div>
+      <div class="d">十二月十三日<br>生日特刊</div>
+    </div>
+
+    <div class="body">
+      <div class="stage">
+        <div class="col big">今日<span class="g">生日</span></div>
+        <div class="seal">生辰吉乐</div>
+        <div class="enline">YOU'LL NEVER WALK ALONE · ANFIELD · 1892</div>
+        <div class="vtext">
+          <span class="nm">全场开球</span>　　岁在丙午，冬月十三。安菲尔德草皮长百零一米，今日只留一个位置；看台六万一千二百七十六席，尽数让与一人。此人不来，球不滚。<br><b>谨以此文，贺吾友生辰。</b><br>自一八九二年建队，二十次登顶联赛，六次问鼎欧洲，八夺足总，十取联赛杯。陈列架上今日空出一格，等你来放，等你来喊那一声。<br>君好古风，故以旧纸残墨写此一页；君好枪火，故留一局，等君带队突围。<br><span class="nm">你永不独行</span>
+        </div>
+        <img class="crest" src="../assets/crest.png" alt="Liverpool">
+      </div>
+    </div>
+
+    <div class="foot">
+      <div>第一版 · 仅印一份 · 藏于<b>兄弟书桌</b></div>
+      <div class="sign">落款 · 一个记得你生日的人</div>
+      <div>YOU'LL NEVER WALK <b>ALONE</b></div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

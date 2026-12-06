@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · 大字报</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#C8102E; --ink:#0A0A0A; --paper:#F4F1EA; --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink); color:var(--white);
+    font-family:'Archivo','Noto Sans SC',system-ui,sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--red);color:#fff}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100svh;
+    padding:clamp(20px,3vw,40px) clamp(20px,4vw,56px);
+    display:flex; flex-direction:column;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+    color:rgba(255,255,255,.55); font-weight:600;
+  }
+  .top .r{text-align:right}
+  .crest{
+    position:absolute; right:clamp(20px,4vw,56px); top:calc(clamp(20px,3vw,40px) + 46px);
+    width:clamp(72px,9vw,116px); opacity:.95;
+    filter:drop-shadow(0 0 30px rgba(200,16,46,.28));
+  }
+  .kicker{
+    margin-top:auto; margin-bottom:8px;
+    font-size:clamp(11px,1.4vw,14px); letter-spacing:.34em; text-transform:uppercase;
+    color:var(--red); font-weight:700;
+  }
+  .bignum{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(96px,26vw,360px); line-height:.76; letter-spacing:-.02em;
+    display:flex; align-items:flex-end; gap:.02em;
+    margin-left:-.04em;
+  }
+  .bignum .d12{color:var(--white)}
+  .bignum .dot{
+    color:var(--red); font-size:.42em; line-height:1; padding-bottom:.16em; letter-spacing:0;
+  }
+  .bignum .d13{
+    color:var(--red); position:relative;
+  }
+  .hero-cn{
+    margin-top:clamp(18px,3vw,32px);
+    font-family:'Noto Sans SC',sans-serif; font-weight:900;
+    font-size:clamp(22px,3.6vw,46px); line-height:1.18; letter-spacing:-.01em;
+    max-width:16em;
+  }
+  .hero-cn em{font-style:normal;color:var(--red)}
+  .hero-sub{
+    margin-top:14px; max-width:31em;
+    font-size:clamp(12px,1.35vw,15px); line-height:1.85; color:rgba(255,255,255,.62);
+    font-weight:400;
+  }
+  .rule{height:1px;background:rgba(255,255,255,.16);margin-top:auto}
+  .footbar{
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding-top:14px; font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+    color:rgba(255,255,255,.45); font-weight:600;
+  }
+  .footbar b{color:var(--white);font-weight:700}
+  .scroll-cue{display:flex;align-items:center;gap:8px}
+  .scroll-cue i{display:block;width:26px;height:1px;background:var(--red);animation:pull 2.4s ease-in-out infinite}
+  @keyframes pull{0%,100%{transform:scaleX(.4);opacity:.5}50%{transform:scaleX(1);opacity:1}}
+
+  /* ---------- strip ---------- */
+  .strip{
+    background:var(--red); color:#fff;
+    display:flex; overflow:hidden; white-space:nowrap;
+    font-family:'Anton',sans-serif; letter-spacing:.06em;
+    font-size:clamp(13px,1.6vw,17px); padding:10px 0;
+  }
+  .strip span{animation:run 28s linear infinite; padding-right:2.2em}
+  @keyframes run{to{transform:translateX(-50%)}}
+
+  /* ---------- 数据 ---------- */
+  .stats{
+    background:var(--paper); color:var(--ink);
+    padding:clamp(48px,7vw,96px) clamp(20px,4vw,56px);
+  }
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px}
+  .sec-head h2{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(28px,5vw,58px);line-height:.9;letter-spacing:-.01em;text-transform:uppercase}
+  .sec-head p{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(10,10,10,.5);font-weight:700}
+  .grid{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    border-left:1px solid rgba(10,10,10,.18);
+  }
+  .cell{
+    border-right:1px solid rgba(10,10,10,.18); border-bottom:1px solid rgba(10,10,10,.18);
+    padding:clamp(18px,2.4vw,30px) clamp(12px,1.6vw,20px);
+  }
+  .cell b{
+    display:block; font-family:'Anton',sans-serif; font-weight:400;
+    font-size:clamp(34px,5.2vw,72px); line-height:.85; letter-spacing:-.02em;
+  }
+  .cell i{display:block;margin-top:10px;font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(10,10,10,.55);font-weight:700}
+  .cell.red b{color:var(--red)}
+
+  /* ---------- 彩蛋 ---------- */
+  .egg{
+    background:var(--ink); color:#fff; min-height:70svh;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding:clamp(56px,9vw,120px) 24px; position:relative; overflow:hidden;
+  }
+  .egg h3{font-family:'Noto Sans SC';font-weight:900;font-size:clamp(20px,3vw,34px);line-height:1.4;margin-bottom:10px}
+  .egg p{color:rgba(255,255,255,.5);font-size:13px;letter-spacing:.1em;margin-bottom:34px}
+  .ball{
+    width:clamp(96px,15vw,150px); height:clamp(96px,15vw,150px); border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#fff 0%,#e8e8e8 42%,#b9b9b9 100%);
+    display:grid; place-items:center; cursor:pointer; border:none;
+    box-shadow:0 0 0 0 rgba(200,16,46,.55), 0 18px 50px rgba(0,0,0,.6);
+    transition:transform .18s cubic-bezier(.2,.9,.3,1.4), box-shadow .3s;
+    position:relative;
+  }
+  .ball:hover{transform:scale(1.06) rotate(-6deg)}
+  .ball:active{transform:scale(.94)}
+  .ball.beat{animation:beat .5s cubic-bezier(.2,.9,.3,1.6)}
+  @keyframes beat{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+  .ball svg{width:56%;height:56%}
+  .egg-reveal{
+    margin-top:30px;font-family:'Noto Sans SC';font-weight:700;
+    font-size:clamp(15px,2.2vw,22px); line-height:1.6; max-width:24em;
+    opacity:0; transform:translateY(10px); transition:.5s;
+  }
+  .egg-reveal.on{opacity:1;transform:none;color:#F6EB61}
+
+  @media(max-width:760px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .crest{width:62px;top:calc(clamp(20px,3vw,40px) + 36px);right:22px;opacity:.95}
+    .bignum{font-size:clamp(112px,29.5vw,330px)}
+    .hero-cn{font-size:clamp(24px,7vw,40px)}
+    .hero-sub{max-width:none;font-size:12.5px}
+    .footbar{font-size:9px;letter-spacing:.1em}
+    .footbar .scroll-cue span{display:none}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="top">
+    <div>Liverpool F.C. — Birthday<br>Est. 1892 · Anfield</div>
+    <div class="r">Vol. 12 / No. 13<br>专属限定 · 一份礼物</div>
+  </div>
+  <img class="crest" src="../assets/crest.png" alt="Liverpool FC">
+
+  <div class="kicker">December the Thirteenth</div>
+  <div class="bignum">
+    <span class="d12">12</span><span class="dot">.</span><span class="d13">13</span>
+  </div>
+
+  <h1 class="hero-cn">今天是你的<em>比赛日</em>。<br>全场为你开球。</h1>
+  <p class="hero-sub">
+    一个利物浦球迷的生日，不该只有蛋糕。<br>
+    安菲尔德的看台坐满过 61,276 个人，但今天，这里只坐一个人。
+  </p>
+
+  <div class="rule"></div>
+  <div class="footbar">
+    <div>You'll Never Walk <b>Alone</b></div>
+    <div class="scroll-cue"><i></i><span>往下开球</span></div>
+    <div>不是球迷，是<b>信仰</b></div>
+  </div>
+</section>
+
+<div class="strip">
+  <span>YOU'LL NEVER WALK ALONE — 生日快乐 — THIS IS ANFIELD — 12·13 — YOU'LL NEVER WALK ALONE — 生日快乐 — THIS IS ANFIELD — 12·13 — </span>
+  <span>YOU'LL NEVER WALK ALONE — 生日快乐 — THIS IS ANFIELD — 12·13 — YOU'LL NEVER WALK ALONE — 生日快乐 — THIS IS ANFIELD — 12·13 — </span>
+</div>
+
+<section class="stats">
+  <div class="sec-head">
+    <h2>Club<br>Record</h2>
+    <p>有些数字，比年龄更值得记</p>
+  </div>
+  <div class="grid">
+    <div class="cell red"><b>1892</b><i>Founded</i></div>
+    <div class="cell"><b>20</b><i>League Titles</i></div>
+    <div class="cell"><b>6</b><i>European Cups</i></div>
+    <div class="cell"><b>61,276</b><i>Anfield Capacity</i></div>
+  </div>
+</section>
+
+<section class="egg">
+  <h3>草皮上有一颗球<br>它等你很多年了</h3>
+  <p>点它一下</p>
+  <button class="ball" id="ball" aria-label="点球">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#111"/>
+      <path d="M50 26 l16 11 -6 19 h-20 l-6 -19z" fill="#fff"/>
+      <path d="M50 8 v18 M14 34 l20 14 M86 34 l-20 14 M26 86 l14 -26 M74 86 l-14 -26 M50 92 v-6" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </svg>
+  </button>
+  <div class="egg-reveal" id="reveal"></div>
+</section>
+
+<script>
+  const lines = [
+    "生日快乐，兄弟。<br>愿你今年的每一场，都赢。",
+    "球场会老，人会老，<br>但你说的那句「我们明年再来」永远不老。",
+    "第 61,277 个座位，<br>今年留给你。",
+    "安菲尔德是主场，<br>三角洲也是——记得带我上分。",
+    "你听古风，我听看台。<br>都是在人声里找一句撑得住自己的话。",
+    "You'll Never Walk Alone.<br>——这句话今天是对你说的。"
+  ];
+  let i = 0;
+  const ball = document.getElementById('ball');
+  const rev = document.getElementById('reveal');
+  ball.addEventListener('click', () => {
+    ball.classList.remove('beat'); void ball.offsetWidth; ball.classList.add('beat');
+    rev.classList.remove('on');
+    setTimeout(() => { rev.innerHTML = lines[i % lines.length]; rev.classList.add('on'); i++; }, 120);
+  });
+</script>
+</body>
+</html>
